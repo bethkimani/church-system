@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: church-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: church
+  template:
+    metadata:
+      labels:
+        app: church
+    spec:
+      containers:
+      - name: church-app
+        image: <your-dockerhub-username>/church-app:latest
+        ports:
+        - containerPort: 5000
